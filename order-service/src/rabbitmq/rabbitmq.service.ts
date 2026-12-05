@@ -1,7 +1,6 @@
-import { Injectable, OnModuleInit } from '@nestjs/common';
+import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
 import * as amqp from 'amqplib';
 import { ProductService } from '../product/product.service';
-import { Inject } from '@nestjs/common';
 
 @Injectable()
 export class RabbitMQService implements OnModuleInit {
@@ -9,11 +8,11 @@ export class RabbitMQService implements OnModuleInit {
   private channel: amqp.Channel;
   private readonly queue = 'product_created';
 
-  //constructor(private readonly productService: ProductService) {}
+  constructor(private readonly productService: ProductService) {}
 
   async onModuleInit() {
     await this.connect();
-    //await this.consume();
+    await this.consume();
   }
 
   private async connect() {
@@ -26,7 +25,7 @@ export class RabbitMQService implements OnModuleInit {
     }
   }
 
-  /*private async consume() {
+  private async consume() {
     if (!this.channel) return;
 
     await this.channel.assertQueue(this.queue, { durable: false });
@@ -43,5 +42,5 @@ export class RabbitMQService implements OnModuleInit {
         this.channel.ack(msg);
       }
     });
-  }*/
+  }
 }
