@@ -3,7 +3,6 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule } from '@nestjs/config';
 import { OrderModule } from './order/order.module';
 import { RabbitMQService } from './rabbitmq/rabbitmq.service';
-import { ProductModule } from './product/product.module';
 
 @Module({
   imports: [
@@ -14,7 +13,6 @@ import { ProductModule } from './product/product.module';
       autoLoadEntities: true,
       synchronize: true,
     }),
-    //ProductModule,
     OrderModule,
   ],
   providers: [RabbitMQService],
