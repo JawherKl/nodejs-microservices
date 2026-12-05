@@ -7,13 +7,13 @@ import { ProductController } from './product.controller';
 @Module({
   imports: [TypeOrmModule.forFeature([Product])],
   providers: [
-    //ProductService
+    ProductService
   ],
   exports: [
-    //ProductService
+    ProductService
   ],
   controllers: [
-    //ProductController
+    ProductController
   ],
 })
 export class ProductModule {}
