@@ -4,7 +4,7 @@ import { firstValueFrom } from 'rxjs';
 
 @Injectable()
 export class ProxyService {
-  constructor(private http: HttpService) {}
+  constructor(private readonly http: HttpService) {}
 
   async forwardGet(url: string) {
     const res = await firstValueFrom(this.http.get(url));
