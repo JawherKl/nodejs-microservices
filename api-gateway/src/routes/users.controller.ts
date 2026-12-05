@@ -5,7 +5,7 @@ dotenv.config();
 
 @Controller('users')
 export class UsersController {
-  constructor(private proxy: ProxyService) {}
+  constructor(private readonly proxy: ProxyService) {}
 
   @Post('login')
   login(@Body() body: any) {

@@ -5,7 +5,7 @@ dotenv.config();
 
 @Controller('products')
 export class ProductsController {
-  constructor(private proxy: ProxyService) {}
+  constructor(private readonly proxy: ProxyService) {}
 
   @Get()
   getAll() {
