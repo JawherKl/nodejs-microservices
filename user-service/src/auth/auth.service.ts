@@ -5,7 +5,7 @@ import { UserService } from '../user/user.service';
 
 @Injectable()
 export class AuthService {
-  constructor(private jwtService: JwtService, private userService: UserService) {}
+  constructor(private readonly jwtService: JwtService, private readonly userService: UserService) {}
 
   async validateUser(email: string, password: string) {
     const user = await this.userService.findByEmail(email);
