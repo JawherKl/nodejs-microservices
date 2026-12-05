@@ -22,7 +22,7 @@ class UpdateOrderDto {
 
 @Controller('orders')
 export class OrderController {
-  constructor(private orderService: OrderService) {}
+  constructor(private readonly orderService: OrderService) {}
 
   @Post()
   create(@Body() body: CreateOrderDto) {
