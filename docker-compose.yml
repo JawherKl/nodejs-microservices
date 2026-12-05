@@ -28,8 +28,8 @@ services:
   postgres:
     image: postgres:15
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: ${POSTGRES_USER:?required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
@@ -54,7 +54,7 @@ services:
     build: ./user-service
     restart: always
     environment:
-      DATABASE_URL: postgres://postgres:postgres@postgres:5432/userdb
+      DATABASE_URL: "postgres://${POSTGRES_USER:?required}:${POSTGRES_PASSWORD:?required}@postgres:5432/userdb"
       RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
     ports:
       - "3010:3000"
@@ -95,7 +95,7 @@ services:
     build: ./order-service
     restart: always
     environment:
-      DATABASE_URL: postgres://postgres:postgres@postgres:5432/orders
+      DATABASE_URL: "postgres://${POSTGRES_USER:?required}:${POSTGRES_PASSWORD:?required}@postgres:5432/orders"
       RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
     ports:
       - "3009:3000"
