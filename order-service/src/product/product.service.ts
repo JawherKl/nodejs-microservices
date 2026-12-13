@@ -6,7 +6,7 @@ import { Product } from './product.entity';
 @Injectable()
 export class ProductService {
   constructor(
-      @InjectRepository(Product) private productRepo: Repository<Product>
+      @InjectRepository(Product) private readonly productRepo: Repository<Product>
   ) {}
 
   async upsertProduct(data: Partial<Product>) {
