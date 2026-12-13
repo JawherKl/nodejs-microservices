@@ -7,7 +7,7 @@ import { publishToQueue } from 'src/utils/rabbitmq';
 @Injectable()
 export class OrderService {
   constructor(
-    @InjectRepository(Order) private repo: Repository<Order>
+    @InjectRepository(Order) private readonly repo: Repository<Order>
   ) {}
 
   async createOrder(data: Partial<Order>) {
